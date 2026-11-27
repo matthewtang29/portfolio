@@ -229,3 +229,18 @@ const AUTO_SCROLL = false;
     });
   });
 })();
+
+/* ---------- Projects page: All / Hardware / Software tabs ---------- */
+(function () {
+  const tabs = document.querySelectorAll(".kind-tab");
+  if (!tabs.length) return;
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      const show = tab.dataset.show;
+      tabs.forEach(function (t) { t.setAttribute("aria-pressed", t === tab ? "true" : "false"); });
+      document.querySelectorAll(".project-group").forEach(function (g) {
+        g.hidden = show !== "all" && g.dataset.kind !== show;
+      });
+    });
+  });
+})();

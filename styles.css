@@ -1,7 +1,7 @@
 /* ==========================================================
    Matthew Tang — shared styles for every page
-   Calm robot-lab theme: warm neutrals, one soft teal accent,
-   rounded "panel" cards and a small mascot or two.
+   Calm workshop theme: warm neutrals, soft teal for software,
+   rust for hardware, rounded "panel" cards.
    ========================================================== */
 
 /* ---------- Colour tokens ----------
@@ -15,10 +15,11 @@
   --text: #2A2C31;          /* dark grey body text */
   --muted: #595B62;         /* secondary text */
   --line: #DCD2C0;          /* hairline borders */
-  --accent: #245F59;        /* the one accent: soft robot teal */
+  --accent: #245F59;        /* main accent (and software): soft teal */
   --accent-soft: #D6E4DD;   /* tinted backgrounds (never behind accent text) */
+  --hw: #9A5530;       /* hardware accent */
+  --hw-soft: #F1DCCB;
   --on-accent: #FFFFFF;     /* text on accent buttons */
-  --mascot-line: #2A2C31;
   --sticker-edge: #FFFFFF;  /* outline around the hobby stickers */
   --sticker-shadow: rgba(42,44,49,.18);
   --bot-edge: transparent;  /* thin outline around robot images (dark mode only) */
@@ -50,8 +51,9 @@
     --line: #363A41;
     --accent: #86BDB6;
     --accent-soft: #2B3B3A;
+    --hw: #E3A57E;       /* hardware accent */
+    --hw-soft: #3D2E25;
     --on-accent: #1D1F23;
-    --mascot-line: #1D1F23;
     --sticker-edge: #E9E7E2;
     --sticker-shadow: rgba(0,0,0,.45);
     --bot-edge: #E9E7E2;
@@ -77,8 +79,9 @@
   --line: #363A41;
   --accent: #86BDB6;
   --accent-soft: #2B3B3A;
+  --hw: #E3A57E;       /* hardware accent */
+  --hw-soft: #3D2E25;
   --on-accent: #1D1F23;
-  --mascot-line: #1D1F23;
   --sticker-edge: #E9E7E2;
   --sticker-shadow: rgba(0,0,0,.45);
   --bot-edge: #E9E7E2;
@@ -274,27 +277,6 @@ h2 .accent{ color: var(--accent); }
   border-radius: var(--radius);
   overflow: hidden;
 }
-/* a robot perched on a card's top edge (1–2 per page) */
-.perch{ position: relative; }
-.card.perch{ overflow: visible; }   /* let the robot poke out above the card */
-.perch::before{
-  content: "";
-  position: absolute;
-  bottom: calc(100% - 2px);
-  right: 24px;
-  width: 40px;
-  height: 37px;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: contain;
-  pointer-events: none;
-  z-index: 2;
-  filter: var(--bot-outline);
-}
-.perch.left::before{ right: auto; left: 24px; }
-.bot-bolt::before { background-image: url(bots/bolt.svg); }
-.bot-visor::before{ background-image: url(bots/visor.svg); }
-.bot-gear::before { background-image: url(bots/gear.svg); }
 
 /* card photos keep the card's rounded corners even when the card can't clip them */
 .project .card-img{ border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0; }
@@ -570,24 +552,6 @@ footer{
   flex-wrap: wrap;
   gap: 8px;
 }
-.footer-bot{ display: inline-flex; align-items: center; gap: 10px; }
-
-/* ---------- Mascot (inline SVG in the footer) ----------
-   The site's one animation: a slow idle blink. */
-.mascot{ width: 30px; height: 28px; flex: 0 0 auto; overflow: visible; }
-.mascot .m-body{ fill: var(--accent); stroke: var(--mascot-line); stroke-width: 2; }
-.mascot .m-line{ stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; }
-.mascot .m-visor{ fill: var(--surface); stroke: var(--mascot-line); stroke-width: 1.5; }
-.mascot .m-eyes{
-  fill: var(--text);
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: mascot-blink 6s infinite;
-}
-@keyframes mascot-blink{
-  0%, 94%, 100%{ transform: scaleY(1); }
-  96%{ transform: scaleY(.1); }
-}
 
 /* ---------- Small screens ---------- */
 @media (max-width: 820px){
@@ -700,7 +664,7 @@ footer{
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin: 32px 0 52px;   /* room for the robot perched on the board */
+  margin: 32px 0;
   flex-wrap: wrap;
 }
 .lcd-wrap{ text-align: center; }
@@ -842,4 +806,70 @@ footer{
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce){
   *{ transition: none !important; animation: none !important; }
+}
+
+/* ---------- Project panels: one wide panel per project ----------
+   Photo on the left, details on the right, grouped into hardware
+   (rust) and software (teal). The projects page adds filter tabs. */
+.projects{ display: flex; flex-direction: column; }
+.project-group{ display: flex; flex-direction: column; gap: 20px; }
+.project-group + .project-group{ margin-top: 36px; }
+.group-label{
+  display: flex; align-items: center; gap: 12px;
+  margin: 0; font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+}
+.group-label::after{ content: ""; flex: 1; height: 1px; background: var(--line); }
+.group-label.hw{ color: var(--hw); }
+.group-label.sw{ color: var(--accent); }
+
+.panel-strip{
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 10px 22px; border-bottom: 1px solid var(--line);
+  font-size: 13px; font-weight: 700; color: var(--muted);
+}
+.kind{ font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
+.kind.hw{ background: var(--hw-soft); color: var(--hw); }
+.kind.sw{ background: var(--accent-soft); color: var(--accent); }
+.panel-body{
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 28px; padding: 24px; align-items: start;
+}
+.panel-img{
+  display: block; width: 100%; aspect-ratio: 4 / 3.4; object-fit: cover;
+  border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2);
+}
+.panel-text h3{ margin: 0; font-size: 24px; font-weight: 800; line-height: 1.25; }
+.panel-text p{ margin: 0 0 14px; font-size: 15px; line-height: 1.65; }
+.panel-text .panel-sub{ margin: 2px 0 12px; font-weight: 700; font-size: 14px; color: var(--muted); }
+.stack{ display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0 0 14px; padding: 0; }
+.stack li{
+  font-family: ui-monospace, Consolas, monospace; font-size: 12px;
+  padding: 3px 9px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line);
+}
+.panel-text .panel-details{
+  font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px;
+}
+.panel .actions{ display: flex; flex-wrap: wrap; gap: 10px; }
+
+.kind-tabs{ display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; }
+.kind-tab{
+  font: inherit; font-weight: 700; font-size: 14px; cursor: pointer;
+  padding: 7px 16px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--text);
+}
+.kind-tab:hover{ background: var(--surface-2); }
+.kind-tab[aria-pressed="true"]{ background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.project-group[hidden]{ display: none; }
+.project-group[hidden] + .project-group{ margin-top: 0; }
+
+.see-all{ text-align: center; margin: 32px 0 72px; }
+
+.skills{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 72px; }
+.skill{ padding: 16px 18px; }
+.skill h3{ margin: 0 0 8px; font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.skill ul{ list-style: none; margin: 0; padding: 0; font-size: 15px; line-height: 1.8; }
+
+@media (max-width: 820px){
+  .panel-body{ grid-template-columns: 1fr; gap: 18px; padding: 18px; }
+  .skills{ grid-template-columns: 1fr 1fr; }
 }

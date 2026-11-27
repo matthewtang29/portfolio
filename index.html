@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<link rel="stylesheet" href="styles.css?v=21">
+<link rel="stylesheet" href="styles.css?v=22">
 <script>
   // apply a saved light/dark choice before the page paints (no flash); otherwise CSS follows the device setting
   try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
@@ -50,62 +50,64 @@
     </section>
 
     <h2>Featured <span class="accent">Projects</span></h2>
-    <div class="project-grid">
-      <article class="card project perch bot-gear left" id="betavision">
-        <img class="card-img" src="images/betavision-demo-poster.jpg" alt="A boulder climb run through BetaVision, with a skeleton tracking the climber and numbered route holds outlined">
-        <div class="body">
-          <div>
-            <h3>BetaVision</h3>
-            <p>An app that uses Python, OpenCV and MediaPipe to analyze my climbing videos, tracking my body and showing which hold each hand and foot is on.</p>
+    <div class="projects">
+      <section class="project-group" data-kind="hw">
+        <h3 class="group-label hw">Hardware</h3>
+        <article class="card panel hw" id="pomodoro">
+          <div class="panel-strip"><span>Pomodoro Timer</span><span class="kind hw">Hardware</span></div>
+          <div class="panel-body">
+            <img class="panel-img" src="images/pomodoro-timer.png" alt="The 3D-printed cupcake Pomodoro timer, its LCD reading FOCUSING 24:11" loading="lazy">
+            <div class="panel-text">
+              <h3>Pomodoro Timer</h3>
+              <p class="panel-sub">Arduino desk timer in a 3D-printed cupcake</p>
+              <p>Using my phone as a study timer kept ending in doomscrolling, so I built one: an Arduino Uno, a 16x2 LCD, four buttons and a buzzer in a case I designed in Fusion. It has a 25/5 mode, custom cycles, pause, mute and a session summary, and a computer can control it over USB.</p>
+              <ul class="stack" aria-label="Built with"><li>Arduino Uno</li><li>C++</li><li>16x2 LCD</li><li>Tinkercad</li><li>Fusion</li><li>3D printing</li></ul>
+              <p class="panel-details">Non-blocking state machine, no delay() · 30 ms button debounce · mute saved to EEPROM · one-line USB serial protocol · 42% flash, 38% RAM</p>
+              <div class="actions"><a class="btn" href="article-desk-robot.html">Read write-up →</a><a class="btn ghost" href="https://youtube.com/shorts/C8IucXosX7k" target="_blank" rel="noopener">Watch demo ↗</a><a class="btn ghost" href="https://github.com/matthewtang29/pomodoro" target="_blank" rel="noopener">GitHub ↗</a></div>
+            </div>
           </div>
-          <div class="actions">
-            <a class="btn ghost" href="article-betavision.html">Read write-up →</a>
-            <a class="btn" href="https://github.com/matthewtang29/BetaVision" target="_blank" rel="noopener">GitHub ↗</a>
+        </article>
+      </section>
+      <section class="project-group" data-kind="sw">
+        <h3 class="group-label sw">Software</h3>
+        <article class="card panel sw" id="betavision">
+          <div class="panel-strip"><span>BetaVision</span><span class="kind sw">Software</span></div>
+          <div class="panel-body">
+            <img class="panel-img" src="images/betavision-demo-poster.jpg" alt="A boulder climb run through BetaVision, with a skeleton tracking the climber and numbered route holds outlined" loading="lazy">
+            <div class="panel-text">
+              <h3>BetaVision</h3>
+              <p class="panel-sub">Turns a shaky climbing video into an annotated breakdown</p>
+              <p>Mark the holds once and you get back a video with a skeleton tracking your body, every hold on the route outlined and numbered, and holds lighting up when you're on them. It keeps up with a handheld camera that's panning and zooming the whole time.</p>
+              <ul class="stack" aria-label="Built with"><li>Python</li><li>OpenCV</li><li>MediaPipe</li><li>FastAPI</li><li>JavaScript</li></ul>
+              <p class="panel-details">One-click hold detection in CIELAB · optical flow + homographies, re-anchored with ORB · ~2 px outline error while panning · 100% of coloured holds found on 16 test walls</p>
+              <div class="actions"><a class="btn" href="article-betavision.html">Read write-up →</a><a class="btn ghost" href="https://github.com/matthewtang29/BetaVision" target="_blank" rel="noopener">GitHub ↗</a></div>
+            </div>
           </div>
-        </div>
-      </article>
+        </article>
+        <article class="card panel sw" id="pomegranate">
+          <div class="panel-strip"><span>Pomegranate</span><span class="kind sw">Software</span></div>
+          <div class="panel-body">
+            <img class="panel-img" src="images/pomegranate-cover.png?v=3" alt="Pomegranate's Habits tab for November 2026: several habits, each with a month of day boxes ticked green for yes or crossed in peach for no" loading="lazy">
+            <div class="panel-text">
+              <h3>Pomegranate</h3>
+              <p class="panel-sub">Focus timer, tasks, calendar and habits, synced across devices</p>
+              <p>Started as a remote for my Pomodoro timer and grew into the app I run my days in. It talks to the timer straight from the browser over USB, scores every session out of 100, and syncs between my laptop, iPhone and iPad.</p>
+              <ul class="stack" aria-label="Built with"><li>JavaScript</li><li>Web Serial</li><li>Firebase</li><li>Cloud Functions</li><li>Web Push</li></ul>
+              <p class="panel-details">USB control from the browser with Web Serial · drift-free timer that replays missed phases · newest-change-wins sync with delete markers · Cloud Tasks schedule phone alerts</p>
+              <div class="actions"><a class="btn" href="article-study-app.html">Read write-up →</a><a class="btn ghost" href="https://github.com/matthewtang29/pomegranate" target="_blank" rel="noopener">GitHub ↗</a></div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </div>
+    <p class="see-all"><a class="btn ghost" href="projects.html">See all projects →</a></p>
 
-      <article class="card project" id="pomodoro">
-        <img class="card-img" src="images/pomodoro-timer.png" alt="The 3D-printed cupcake Pomodoro timer, its LCD reading FOCUSING 24:11">
-        <div class="body">
-          <div>
-            <h3>Pomodoro Timer</h3>
-            <p>A desk robot that times my study sessions and keeps me on track.</p>
-          </div>
-          <div class="actions">
-            <a class="btn ghost" href="article-desk-robot.html">Read write-up →</a>
-            <a class="btn" href="https://github.com/matthewtang29/pomodoro" target="_blank" rel="noopener">GitHub ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card project" id="pomegranate">
-        <img class="card-img" src="images/pomegranate-cover.png?v=3" alt="Pomegranate's Habits tab for November 2026: several habits, each with a month of day boxes ticked green for yes or crossed in peach for no">
-        <div class="body">
-          <div>
-            <h3>Pomegranate</h3>
-            <p>An app that times your focus, organizes your tasks, and tracks your habits.</p>
-          </div>
-          <div class="actions">
-            <a class="btn ghost" href="article-study-app.html">Read write-up →</a>
-            <a class="btn" href="https://github.com/matthewtang29/pomegranate" target="_blank" rel="noopener">GitHub ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card project" id="tracklog">
-        <img class="card-img" src="images/tracklog.svg" alt="Tracklog's dashboard: hours listened, songs added by month and top songs">
-        <div class="body">
-          <div>
-            <h3>Tracklog</h3>
-            <p>A web app that turns my Apple Music library into a SQL database and shows my listening habits.</p>
-          </div>
-          <div class="actions">
-            <a class="btn ghost" href="article-tracklog.html">Read write-up →</a>
-            <a class="btn" href="https://github.com/matthewtang29/Tracklog" target="_blank" rel="noopener">GitHub ↗</a>
-          </div>
-        </div>
-      </article>
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="card skill"><h3>Hardware</h3><ul><li>Arduino Uno</li><li>Breadboarding</li><li>Tinkercad</li><li>USB serial</li></ul></div>
+      <div class="card skill"><h3>Mechanical</h3><ul><li>Autodesk Fusion</li><li>3D printing</li></ul></div>
+      <div class="card skill"><h3>Software</h3><ul><li>Python</li><li>C++</li><li>JavaScript</li><li>SQL</li></ul></div>
+      <div class="card skill"><h3>Libraries and tools</h3><ul><li>OpenCV</li><li>MediaPipe</li><li>FastAPI</li><li>Firebase</li></ul></div>
     </div>
 
     <p class="drag-hint"><span>←</span>drag me<span>→</span></p>
@@ -125,9 +127,8 @@
   </main>
   <footer>
     <span>© 2026 Matthew Tang</span>
-    <span class="footer-bot"><svg class="mascot" viewBox="0 0 48 44" aria-hidden="true" focusable="false"><line class="m-line" x1="24" y1="10" x2="24" y2="4"/><circle class="m-body" cx="24" cy="4" r="3"/><rect class="m-body" x="8" y="10" width="32" height="26" rx="8"/><rect class="m-visor" x="13" y="16" width="22" height="11" rx="4"/><g class="m-eyes"><rect x="17" y="19" width="4" height="5" rx="1.5"/><rect x="27" y="19" width="4" height="5" rx="1.5"/></g><rect class="m-body" x="6" y="36" width="10" height="7" rx="3.5"/><rect class="m-body" x="32" y="36" width="10" height="7" rx="3.5"/></svg></span>
   </footer>
 </div>
-<script src="site.js?v=9"></script>
+<script src="site.js?v=10"></script>
 </body>
 </html>
