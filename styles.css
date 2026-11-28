@@ -9,21 +9,21 @@
    dark follows the device setting until the visitor picks one with
    the toggle (their choice is saved as data-theme on <html>). */
 :root{
-  --bg: #E8DFCB;            /* tan drafting paper */
-  --surface: #F5F0E4;       /* cards / panels */
-  --surface-2: #DCD2BC;     /* subtle fills, hovers */
-  --text: #1F2421;          /* near-black ink */
-  --muted: #555A52;         /* secondary text */
-  --line: #CDC1A6;          /* hairline borders */
-  --accent: #1F4D36;        /* main accent (and software): deep forest green */
-  --accent-soft: #D3DFCF;   /* tinted backgrounds (never behind accent text) */
+  --bg: #F5F0E3;            /* cream drafting paper */
+  --surface: #FBF8F0;       /* cards / panels */
+  --surface-2: #EBE4D2;     /* subtle fills, hovers */
+  --text: #173A28;          /* dark forest-green lettering */
+  --muted: #4D6555;         /* secondary text: muted green */
+  --line: #DAD1BB;          /* hairline borders */
+  --accent: #2A6A47;        /* main accent (and software): forest green */
+  --accent-soft: #DCE8D9;   /* tinted backgrounds (never behind accent text) */
   --hw: #96502B;            /* hardware accent: copper */
   --hw-soft: #EDD8C2;
   --on-accent: #FFFFFF;     /* text on accent buttons */
   --sticker-edge: #FFFFFF;  /* outline around the hobby stickers */
   --sticker-shadow: rgba(42,44,49,.18);
   --bot-edge: transparent;  /* thin outline around robot images (dark mode only) */
-  --grid-paper: rgba(31,77,54,.22); /* schematic dot grid behind every page */
+  --grid-paper: rgba(23,58,40,.20); /* schematic dot grid behind every page */
   --ink: var(--text);       /* home hero handwriting: same colour as the rest of the text */
   --ink-red: #C2362B;       /* home hero: red pen ("me!" + arrow) */
 
@@ -43,11 +43,11 @@
 
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg: #171B18;
-    --surface: #1F2520;
-    --surface-2: #29302A;
-    --text: #E7E4DA;
-    --muted: #A3A89D;
+    --bg: #131814;
+    --surface: #1B221D;
+    --surface-2: #253027;
+    --text: #DCEADF;
+    --muted: #9DB3A4;
     --line: #343C35;
     --accent: #8FC2A0;
     --accent-soft: #23352A;
@@ -71,11 +71,11 @@
   }
 }
 :root[data-theme="dark"]{
-  --bg: #171B18;
-  --surface: #1F2520;
-  --surface-2: #29302A;
-  --text: #E7E4DA;
-  --muted: #A3A89D;
+  --bg: #131814;
+  --surface: #1B221D;
+  --surface-2: #253027;
+  --text: #DCEADF;
+  --muted: #9DB3A4;
   --line: #343C35;
   --accent: #8FC2A0;
   --accent-soft: #23352A;
@@ -110,7 +110,7 @@ html, body{
   padding: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: 'Nunito', system-ui, sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-size: 16px;
   line-height: 1.6;
 }
@@ -315,28 +315,20 @@ h2 .accent{ color: var(--accent); }
 .btn.ghost:hover{ opacity: 1; background: var(--surface-2); }
 .btn:disabled{ opacity: .45; cursor: not-allowed; }
 
-/* ---------- Home hero: handwritten notebook page ---------- */
-.hero.notebook{
-  max-width: 680px;
-  margin: 0 auto 72px;
-  font-family: 'Patrick Hand', 'Comic Sans MS', cursive;
-  color: var(--ink);
+/* ---------- Home hero: schematic title block ---------- */
+.hero.schem .eyebrow{
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--muted); margin: 0 0 14px;
 }
-.hero.notebook h1{
-  font-family: inherit;
-  font-weight: 400;
-  font-size: clamp(42px, 7vw, 68px);
-  letter-spacing: 0;
-  line-height: 1.05;
-  color: var(--ink);
-  margin: 0 0 10px 6%;
-}
-.hand-line{
-  font-size: clamp(22px, 3vw, 28px);
-  line-height: 1.3;
-  margin: 0 0 0 10%;
-}
-.hand-line.small{ font-size: clamp(18px, 2.4vw, 22px); opacity: .75; }
+.hero-row{ display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; }
+.hero.schem h1{ font-size: clamp(38px, 6vw, 58px); letter-spacing: -1.2px; margin: 0 0 12px; }
+.hero.schem .role{ margin: 0 0 4px; font-size: 19px; font-weight: 600; color: var(--accent); }
+.hero.schem .sub{ margin: 0; font-size: 19px; color: var(--muted); }
+.hero-row svg{ overflow: visible; }
+.hero-row .wire{ fill: none; stroke: var(--text); stroke-width: 2; }
+.hero-row .dot{ fill: var(--accent); }
+.hero-row text{ font-family: ui-monospace, Consolas, monospace; font-size: 11px; fill: var(--accent); }
 
 .snapshot{ margin: clamp(44px, 9vw, 72px) 0 0; }   /* top room for "me!" above the photo */
 .snapshot-frame{ position: relative; }
@@ -345,11 +337,6 @@ h2 .accent{ color: var(--accent); }
   height: auto;
   border: 2px solid var(--ink);
   border-radius: 4px;
-}
-.snapshot figcaption{
-  font-size: clamp(22px, 3vw, 28px);
-  line-height: 1.3;
-  margin: 8px 0 0 2%;
 }
 .me-arrow{
   position: absolute;
@@ -568,8 +555,7 @@ footer{
   .side-nav a{ font-size: 14px; padding: 6px 10px; }
   .topbar{ justify-content: flex-start; order: -1; margin-bottom: 24px; }
   .hero{ margin-bottom: 48px; }
-  .hero.notebook h1{ margin-left: 0; }
-  .hand-line{ margin-left: 0; }
+  .hero-row svg{ display: none; }
   .project-grid{ grid-template-columns: 1fr; }
   .hobbies{ margin: 0 -24px; }
 }
@@ -718,7 +704,7 @@ footer{
   background: var(--cell-hidden);
   border: none;
   padding: 0;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-weight: 800;
   font-size: calc(var(--cell-size) * 0.5);
   cursor: pointer;
