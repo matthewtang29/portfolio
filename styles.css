@@ -1,7 +1,7 @@
 /* ==========================================================
    Matthew Tang — shared styles for every page
-   Calm workshop theme: warm neutrals, soft teal for software,
-   rust for hardware, rounded "panel" cards.
+   Schematic theme: tan drafting paper with a dot grid, forest green
+   for software, copper for hardware, projects wired along a rail.
    ========================================================== */
 
 /* ---------- Colour tokens ----------
@@ -9,21 +9,21 @@
    dark follows the device setting until the visitor picks one with
    the toggle (their choice is saved as data-theme on <html>). */
 :root{
-  --bg: #EFE7DA;            /* warm beige page */
-  --surface: #F8F3EA;       /* cards / panels */
-  --surface-2: #E6DDCC;     /* subtle fills, hovers */
-  --text: #2A2C31;          /* dark grey body text */
-  --muted: #595B62;         /* secondary text */
-  --line: #DCD2C0;          /* hairline borders */
-  --accent: #245F59;        /* main accent (and software): soft teal */
-  --accent-soft: #D6E4DD;   /* tinted backgrounds (never behind accent text) */
-  --hw: #9A5530;       /* hardware accent */
-  --hw-soft: #F1DCCB;
+  --bg: #E8DFCB;            /* tan drafting paper */
+  --surface: #F5F0E4;       /* cards / panels */
+  --surface-2: #DCD2BC;     /* subtle fills, hovers */
+  --text: #1F2421;          /* near-black ink */
+  --muted: #555A52;         /* secondary text */
+  --line: #CDC1A6;          /* hairline borders */
+  --accent: #1F4D36;        /* main accent (and software): deep forest green */
+  --accent-soft: #D3DFCF;   /* tinted backgrounds (never behind accent text) */
+  --hw: #96502B;            /* hardware accent: copper */
+  --hw-soft: #EDD8C2;
   --on-accent: #FFFFFF;     /* text on accent buttons */
   --sticker-edge: #FFFFFF;  /* outline around the hobby stickers */
   --sticker-shadow: rgba(42,44,49,.18);
   --bot-edge: transparent;  /* thin outline around robot images (dark mode only) */
-  --grid-paper: rgba(52,78,120,.13); /* grid-paper lines behind every page */
+  --grid-paper: rgba(31,77,54,.22); /* schematic dot grid behind every page */
   --ink: var(--text);       /* home hero handwriting: same colour as the rest of the text */
   --ink-red: #C2362B;       /* home hero: red pen ("me!" + arrow) */
 
@@ -37,27 +37,27 @@
   --n1: #3466A8; --n2: #336B43; --n3: #A23B34; --n4: #6A55A0;
   --n5: #9A5530; --n6: #245F59; --n7: #2A2C31; --n8: #595B62;
 
-  --radius: 16px;
+  --radius: 8px;
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg: #1D1F23;
-    --surface: #25282D;
-    --surface-2: #2E3238;
-    --text: #E9E7E2;
-    --muted: #A4A7AE;
-    --line: #363A41;
-    --accent: #86BDB6;
-    --accent-soft: #2B3B3A;
-    --hw: #E3A57E;       /* hardware accent */
-    --hw-soft: #3D2E25;
-    --on-accent: #1D1F23;
+    --bg: #171B18;
+    --surface: #1F2520;
+    --surface-2: #29302A;
+    --text: #E7E4DA;
+    --muted: #A3A89D;
+    --line: #343C35;
+    --accent: #8FC2A0;
+    --accent-soft: #23352A;
+    --hw: #E0A27A;
+    --hw-soft: #3A2B21;
+    --on-accent: #171B18;
     --sticker-edge: #E9E7E2;
     --sticker-shadow: rgba(0,0,0,.45);
     --bot-edge: #E9E7E2;
-    --grid-paper: rgba(160,185,225,.09);
+    --grid-paper: rgba(200,225,205,.12);
     --ink-red: #EC8B80;
     --danger: #E59088;
     --ok: #8CC79B;
@@ -71,21 +71,21 @@
   }
 }
 :root[data-theme="dark"]{
-  --bg: #1D1F23;
-  --surface: #25282D;
-  --surface-2: #2E3238;
-  --text: #E9E7E2;
-  --muted: #A4A7AE;
-  --line: #363A41;
-  --accent: #86BDB6;
-  --accent-soft: #2B3B3A;
-  --hw: #E3A57E;       /* hardware accent */
-  --hw-soft: #3D2E25;
-  --on-accent: #1D1F23;
+  --bg: #171B18;
+  --surface: #1F2520;
+  --surface-2: #29302A;
+  --text: #E7E4DA;
+  --muted: #A3A89D;
+  --line: #343C35;
+  --accent: #8FC2A0;
+  --accent-soft: #23352A;
+  --hw: #E0A27A;
+  --hw-soft: #3A2B21;
+  --on-accent: #171B18;
   --sticker-edge: #E9E7E2;
   --sticker-shadow: rgba(0,0,0,.45);
   --bot-edge: #E9E7E2;
-  --grid-paper: rgba(160,185,225,.09);
+  --grid-paper: rgba(200,225,205,.12);
   --ink-red: #EC8B80;
   --danger: #E59088;
   --ok: #8CC79B;
@@ -116,12 +116,10 @@ html, body{
 }
 body{
   min-height: 100vh;
-  /* grid paper */
-  background-image:
-    linear-gradient(var(--grid-paper) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-paper) 1px, transparent 1px);
-  background-size: 28px 28px;
-  background-position: -1px -1px;
+  /* schematic dot grid */
+  background-image: radial-gradient(var(--grid-paper) 1.3px, transparent 1.6px);
+  background-size: 22px 22px;
+  background-position: 11px 11px;
 }
 img{ max-width: 100%; display: block; }
 a{ color: inherit; }
@@ -875,4 +873,52 @@ footer{
 @media (max-width: 820px){
   .panel-body{ grid-template-columns: 1fr; gap: 18px; padding: 18px; }
   .skills{ grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- Schematic details ----------
+   Each project group is a "wire" (a vertical rail); every project panel
+   hangs off it at a junction dot, labelled like a part (U1, U2...). */
+.mono, .group-label, .panel-strip, .ref, .skill h3, .kind{
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+.group-label{ font-size: 12px; letter-spacing: .1em; }
+.group-label::before{ content: "// "; }
+
+.project-group{ position: relative; padding-left: 34px; }
+.project-group::before{          /* the wire */
+  content: ""; position: absolute; left: 8px; top: 34px; bottom: 40px;
+  width: 2px; background: currentColor; color: var(--accent);
+}
+.project-group[data-kind="hw"]::before{ color: var(--hw); }
+.project-group .group-label{ margin-left: -34px; }
+
+.panel{ border: 1.5px solid var(--text); overflow: visible; }
+.panel::before,                  /* junction dot */
+.panel::after{                   /* short lead from the wire to the panel */
+  content: ""; position: absolute; top: 20px;
+  background: var(--accent);
+}
+.panel.hw::before, .panel.hw::after{ background: var(--hw); }
+.panel::before{
+  left: -31px; width: 12px; height: 12px; border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--bg);
+}
+.panel::after{ left: -21px; top: 25px; width: 20px; height: 2px; }
+.panel-strip{ font-size: 12px; letter-spacing: .02em; }
+.panel-strip .ref{ color: var(--accent); margin-right: 10px; font-weight: 800; }
+.panel.hw .panel-strip .ref{ color: var(--hw); }
+.kind{ border-radius: 4px; }
+.panel-img{ border-radius: 4px; }
+.stack li{ border-radius: 3px; }
+.kind-tab{ border-radius: 6px; }
+
+.skill{ border: 1.5px solid var(--text); }
+.skill h3::before{ content: "// "; }
+
+@media (max-width: 820px){
+  .project-group{ padding-left: 26px; }
+  .project-group .group-label{ margin-left: -26px; }
+  .project-group::before{ left: 5px; }
+  .panel::before{ left: -26px; }
+  .panel::after{ left: -16px; width: 15px; }
 }
