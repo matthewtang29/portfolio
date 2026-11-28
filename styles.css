@@ -489,13 +489,13 @@ h2 .accent{ color: var(--accent); }
 
 /* ---------- Article pages (full write-ups) ---------- */
 .prose{ max-width: 680px; }
-.prose p, .prose ul{ margin: 0 0 18px; font-size: 17px; line-height: 1.7; }
+.prose p, .prose ul{ margin: 0 0 16px; font-size: 15px; line-height: 1.65; }  /* same as the project panels */
 .prose ul{ padding-left: 22px; }
 .prose li{ margin-bottom: 8px; }
 .prose li::marker{ color: var(--accent); }
 .prose h2{ margin: 48px 0 14px; }
 .prose a:not(.btn){ color: var(--accent); font-weight: 700; }
-.prose .lead{ font-size: 19px; }
+.prose .lead{ font-size: 15px; }
 .prose code{ font-size: .88em; padding: 1px 5px; border-radius: 5px; background: var(--surface-2); }
 /* code blocks: scroll sideways instead of widening the page */
 .prose pre{ margin: 0 0 18px; padding: 16px 18px; overflow-x: auto; font-size: 14px; line-height: 1.6; }
