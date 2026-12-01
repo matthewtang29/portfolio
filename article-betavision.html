@@ -35,7 +35,7 @@
 
     <section class="hero">
       <h1>Building BetaVision</h1>
-      <p class="tagline">Article <b>· October 2026</b></p>
+      <p class="tagline">Article <b>· October 2026, updated December 2026</b></p>
     </section>
 
     <article class="prose">
@@ -53,11 +53,18 @@
         <li>holds lighting up when you're on them</li>
         <li>sticky notes like "heel hook" popping up at the right moment</li>
         <li>a CONGRATULATIONS banner when you match the top</li>
+        <li>a flag if a hand or foot rests on a hold that isn't part of the route</li>
       </ul>
+      <p>You also get the hold-by-hold sequence (which hand or foot was on which hold, and when) and a CSV of every frame.</p>
 
       <h2>Finding holds in one click</h2>
-      <p>Gym routes are colour-coded, so you click one hold and it grabs every hold of that colour. Gym lighting is all over the place, so I flatten it first and compare colours in CIELAB, which is closer to how your eyes see colour.</p>
-      <p>Grey, white and black holds basically blend into the wall, so those get found by shape instead. Anything it still misses, you can just click in yourself.</p>
+      <ul>
+        <li>Gym routes are colour-coded → click one hold and it finds every hold of that colour</li>
+        <li>Outlines the clicked hold first w/ GrabCut, then measures its colour over the whole hold (leaving out chalk, highlights and shadow, so it doesn't matter where you click)</li>
+        <li>Matches other holds by hue in CIELAB (a colour space that's closer to how your eyes see colour) + by how much they stand out from the wall</li>
+        <li>The climber is cut out w/ MediaPipe's person mask, so your shirt never turns into a hold</li>
+        <li>Grey, white and cream holds are the hardest (they blend into the wall) → anything it misses, just click it in yourself</li>
+      </ul>
 
       <figure class="card figure">
         <img src="images/betavision-hold-picker.jpg" alt="BetaVision hold picker on a synthetic test wall, with the route's red holds outlined and numbered, start and end holds marked, and a key of controls on the right" loading="lazy">
@@ -65,31 +72,72 @@
       </figure>
 
       <h2>Volumes</h2>
-      <p>Volumes (the big geometric blocks) get picked up from their straight edges. It follows real gym rules too: neutral volumes count for every route, coloured ones only if they match, and off-route holds bolted onto a volume get cut out.</p>
+      <ul>
+        <li>Automatic → finds the big geometric blocks as grey shapes w/ straight edges</li>
+        <li>Follows gym rules: volumes count for every route, and off-route holds bolted onto one get cut out</li>
+      </ul>
 
       <h2>Keeping up with a handheld camera</h2>
-      <p>Whoever's filming is panning and zooming the whole time, so outlines drawn on the first frame would slide off the holds within seconds. BetaVision tracks the camera frame to frame (optical flow + homographies) and re-anchors itself with ORB feature matching every so often so small errors don't pile up. The outlines stay stuck to their holds.</p>
-      <p>Bonus: it stitches the frames into one panorama of the wall. Each pixel is the median across frames, so the climber just vanishes, and you can mark a tall route all in one go.</p>
+      <ul>
+        <li>Whoever's filming pans and zooms the whole time → outlines from the first frame would slide off the holds within seconds</li>
+        <li>Homography (a 3x3 matrix that maps the flat wall from one camera angle to another) keeps them lined up</li>
+        <li>Optical flow measures the camera moving frame to frame → smooth, but drifts slowly</li>
+        <li>Every 8 frames it re-anchors by matching distinctive points on the wall (ORB) so the drift doesn't build up</li>
+        <li>Tall route? It picks a few sharp frames that together show the whole wall, so you can mark it all at once</li>
+      </ul>
 
-      <figure class="card figure">
-        <img src="images/betavision-whole-wall.jpg" alt="A stitched panorama of a whole climbing wall in the BetaVision picker, with route holds and three volumes outlined" loading="lazy">
-        <figcaption>Marking a route on the stitched wall, with three volumes picked up automatically.</figcaption>
-      </figure>
+      <h2>Body tracking and contact</h2>
+      <ul>
+        <li>MediaPipe Pose finds 33 landmarks → I keep the 18 that matter for climbing (shoulders, elbows, wrists, knuckles, hips, knees, ankles, heels, toes)</li>
+        <li>Gives the skeleton + elbow, knee and hip angles</li>
+        <li>Contact only uses 4 points: each index-finger knuckle and each toe tip</li>
+        <li>Inside a hold's outline for 0.2 s+ → that's a move</li>
+        <li>Resting on a hold of another colour for ~0.6 s → flagged as a possible off-route touch</li>
+        <li>Limitation: 2D only (1 camera), so a hand held still in front of a hold looks the same as one on it</li>
+      </ul>
+
+      <h2>Comparing two climbs</h2>
+      <ul>
+        <li>Lines up two videos of the same route move by move w/ dynamic time warping → a slow and a fast climber get compared at the same point on the route</li>
+        <li>The second video can be filmed from somewhere else → its wall gets matched to the first one's, so you only mark the route once</li>
+        <li>Side-by-side video w/ the second climber as a ghost skeleton + where the holds, timing and posture differ</li>
+        <li>One attempt fell? It points out the move that was most different</li>
+      </ul>
 
       <h2>The rest</h2>
-      <p>Body tracking is MediaPipe Pose, trimmed to the 16 joints that matter for climbing. Each hand and foot snaps to the nearest hold, which is how it knows what to light up, and you can export it all to a CSV.</p>
-      <p>I didn't want anyone to need a terminal, so it's wrapped in a little local web app (FastAPI + a browser hold picker). On Windows it's a double-click, and nothing leaves your computer.</p>
+      <ul>
+        <li>Sticky notes like "0:04-0:06 heel hook" pin themselves to the hold you're on at that moment</li>
+        <li>Every climb saves a small record (route + move sequence, no video) to a library on your computer</li>
+        <li>Local web app (FastAPI + a plain JavaScript page) that installs like a desktop app → on Windows it's a double-click, no terminal</li>
+        <li>Nothing leaves your computer</li>
+      </ul>
 
-      <h2>Does it work?</h2>
-      <p>I use it on my own climbs, and I tested it properly on 16 synthetic walls with bad lighting, chalk, seams and bolt holes:</p>
+      <figure class="card figure">
+        <img src="images/betavision-web-app.png" alt="The BetaVision web app's upload page: a drop zone for a climbing video, the three steps Upload, Mark the route and Read the beta, and a tripod checkbox" loading="lazy">
+        <figcaption>The web app. Upload, mark the route, read the beta.</figcaption>
+      </figure>
+
+      <h2>How I tested it</h2>
+      <ul>
+        <li><b>142 automated tests</b> → tiny fake videos (eg. a beige wall w/ a few red holds) give a pass/fail so new code doesn't break a feature that already worked. GitHub Actions runs them on Windows and Linux</li>
+        <li><b>My own gym videos</b> → 40 hold clicks across 6 real videos, re-run on every new version of the hold picker. Clicked hold found 40/40 (was 25/40 before I rebuilt it), then I check the saved pictures by hand for misses</li>
+        <li><b>Computer-generated walls</b> → a script draws walls w/ uneven lighting, chalk, seams, bolt holes and volumes, and records where every hold is and its colour → run BetaVision → score it against the real answer</li>
+      </ul>
+      <p>On 16 of those generated walls:</p>
 
       <div class="stats">
-        <div class="card stat"><strong>100%</strong><span>of coloured holds found</span></div>
-        <div class="card stat"><strong>34 / 35</strong><span>volumes found, with 0 false detections</span></div>
-        <div class="card stat"><strong>29 / 31</strong><span>off-route holds on volumes correctly cut out</span></div>
-        <div class="card stat"><strong>~2 px</strong><span>median outline error while panning, vs ~500 px without tracking</span></div>
+        <div class="card stat"><strong>98%</strong><span>of route-coloured holds found in one click, with 0 false ones</span></div>
+        <div class="card stat"><strong>50 / 55</strong><span>volumes found</span></div>
+        <div class="card stat"><strong>90%</strong><span>of off-route holds on volumes correctly cut out</span></div>
+        <div class="card stat"><strong>~1.5 px</strong><span>median outline error while panning, vs ~600 px without tracking</span></div>
       </div>
-      <p class="fine">All numbers are on synthetic test walls.</p>
+      <p class="fine">Numbers are on synthetic test walls, which are cleaner than real ones. Grey and white holds are the weak spot (70% and 56%).</p>
+
+      <h2>What's next</h2>
+      <ul>
+        <li>Send vs fall → tell you which techniques the send used that the fall didn't</li>
+        <li>Train a model to recognise techniques (eg. heel hook, drop knee) from 30-50 clips annotated in CVAT</li>
+      </ul>
 
       <p>Built solo with Python, OpenCV, MediaPipe, FastAPI and JavaScript. It's open source (MIT).</p>
 
